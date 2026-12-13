@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='.9em' font-size='58'%3E%E2%9A%9B%3C/text%3E%3C/svg%3E">
+<title>Atom Atlası | İnteraktif Periyodik Tablo</title>
+<style>
+:root{--bg:#08111f;--panel:#101d30;--panel2:#14243a;--text:#eef5ff;--muted:#9fb0c8;--line:#263a55;--accent:#64e1c1;--blue:#77a9ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 15% 0%,#16304b 0,transparent 32%),var(--bg);color:var(--text);font-family:Inter,Segoe UI,Arial,sans-serif}
+header{padding:28px clamp(18px,4vw,58px) 22px;border-bottom:1px solid var(--line);background:#08111fdd}
+.top{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}.brand{display:flex;gap:13px;align-items:center}.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(135deg,#64e1c1,#6295ff);display:grid;place-items:center;color:#071321;font-size:25px;font-weight:900}
+h1{font-size:clamp(25px,4vw,42px);margin:0;letter-spacing:-1.5px}.subtitle{color:var(--muted);margin:7px 0 0;font-size:14px}.tag{border:1px solid #31536d;border-radius:30px;padding:8px 13px;color:var(--accent);font-size:12px}
+main{max-width:1500px;margin:auto;padding:26px clamp(12px,3vw,40px) 60px}.intro{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:20px}.intro h2{margin:0 0 7px;font-size:22px}.intro p{margin:0;color:var(--muted);font-size:14px}
+.controls{display:flex;gap:10px;flex-wrap:wrap}.search{min-width:240px;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:12px 14px;font-size:14px;outline:none}.search:focus{border-color:var(--accent)}select{background:var(--panel);color:var(--text);border:1px solid var(--line);padding:11px;border-radius:12px}
+.legend{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}.legend span{font-size:11px;color:var(--muted);display:flex;align-items:center;gap:6px}.dot{width:9px;height:9px;border-radius:3px;display:inline-block}
+.table-wrap{overflow-x:auto;padding:4px 2px 14px}.ptable{display:grid;grid-template-columns:repeat(18,minmax(54px,1fr));gap:5px;min-width:1080px}.el{position:relative;min-height:76px;border:1px solid #ffffff20;border-radius:9px;padding:6px 5px;background:var(--panel);cursor:pointer;transition:.18s;display:flex;flex-direction:column;justify-content:space-between;text-align:left;color:var(--text)}.el:hover{transform:translateY(-3px);border-color:white;filter:brightness(1.2);z-index:2}.el .num{font-size:9px;color:#d3deec}.el .sym{font-size:22px;font-weight:800;text-align:center;line-height:1.2}.el .nm{font-size:9px;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#e4ebf5}.el .mass{font-size:8px;text-align:center;color:#b5c4d8}.placeholder{border:1px dashed #31445d;border-radius:8px;min-height:76px;display:grid;place-items:center;color:#61758f;font-size:10px}
+.alkali{background:#633d42}.alkaline{background:#76512e}.transition{background:#234d68}.post{background:#3d5366}.metalloid{background:#35615b}.nonmetal{background:#285c4c}.halogen{background:#594d82}.noble{background:#3c4d82}.lanth{background:#654c78}.act{background:#75465c}
+.series{margin-top:14px}.series h3{font-size:13px;color:var(--muted);font-weight:600;margin:0 0 8px 3px}.series-grid{display:grid;grid-template-columns:repeat(15,minmax(54px,1fr));gap:5px;overflow-x:auto}
+.section{margin-top:34px;background:linear-gradient(135deg,#102139,#0d192b);border:1px solid var(--line);border-radius:18px;padding:22px}.section h2{margin:0 0 8px}.section p{color:var(--muted);line-height:1.6;margin:0}.feature-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:17px}.feature{background:#14243a;border:1px solid var(--line);border-radius:13px;padding:15px}.feature b{display:block;margin-bottom:7px;color:var(--accent)}.feature small{color:var(--muted);line-height:1.5}
+.modal-bg{display:none;position:fixed;inset:0;background:#020812cc;z-index:10;padding:20px;overflow:auto;backdrop-filter:blur(7px)}.modal-bg.open{display:grid;place-items:center}.modal{width:min(900px,100%);background:#0f1d30;border:1px solid #34506e;border-radius:22px;padding:24px;box-shadow:0 25px 90px #0009;position:relative;margin:auto}.close{position:absolute;right:17px;top:14px;border:1px solid var(--line);background:#172942;color:white;border-radius:10px;padding:8px 12px;cursor:pointer}.detail-head{display:flex;align-items:center;gap:17px;padding-right:60px}.big-symbol{width:86px;height:86px;border-radius:18px;display:grid;place-items:center;font-size:38px;font-weight:900;border:1px solid #ffffff40}.detail-head h2{margin:0;font-size:28px}.detail-head p{color:var(--muted);margin:5px 0}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px;margin:20px 0}.stat{background:#172942;border:1px solid var(--line);padding:12px;border-radius:12px}.stat small{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}.stat b{font-size:15px}.modal h3{font-size:16px;margin:20px 0 10px}.config{background:#081522;border:1px solid var(--line);border-radius:11px;padding:13px;color:#a9f2dc;font-family:ui-monospace,monospace;overflow-wrap:anywhere}
+.orbitals{display:grid;grid-template-columns:repeat(auto-fit,minmax(115px,1fr));gap:10px}.orb{background:#172942;border:1px solid var(--line);border-radius:12px;padding:11px;text-align:center}.orb strong{display:block;margin-bottom:8px}.boxes{display:flex;justify-content:center;gap:4px;flex-wrap:wrap}.obox{width:22px;height:24px;border:1px solid #8ba4c3;border-radius:4px;display:flex;justify-content:center;align-items:center;color:var(--accent);font-size:14px}.shape{height:60px;display:flex;align-items:center;justify-content:center;gap:4px}.sphere{width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#b4f9ec,#2e9b91 65%,#164b60)}.lobe{width:21px;height:43px;border-radius:50%;background:linear-gradient(#7bc6ff,#3674c6)}.lobe.second{background:linear-gradient(#ffc17b,#c56c40)}.note{color:var(--muted);font-size:12px;line-height:1.55}.quiz-q{font-size:17px;margin:16px 0}.answers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.answers button{background:#192c45;color:var(--text);border:1px solid #314a68;border-radius:10px;padding:12px;text-align:left;cursor:pointer}.answers button:hover{border-color:var(--accent)}.feedback{min-height:24px;color:var(--accent);margin-top:12px}.footer{text-align:center;color:#71849d;font-size:12px;margin-top:28px}
+@media(max-width:650px){.modal{padding:18px}.answers{grid-template-columns:1fr}.intro{align-items:stretch}.search{width:100%}.controls{width:100%}}
+</style>
+</head>
+<body>
+<header><div class="top"><div class="brand"><div class="logo">⚛</div><div><h1>ATOM ATLASI</h1><p class="subtitle">Periyodik tabloyu keşfet, atomların dilini öğren.</p></div></div><span class="tag">9. SINIF KİMYA • ETKİLEŞİMLİ ÖĞRENME</span></div></header>
+<main>
+<div class="intro"><div><h2>İnteraktif Periyodik Tablo</h2><p>Bir elemente tıkla, atomunun özelliklerini ve elektron dizilimini keşfet.</p></div><div class="controls"><input class="search" id="search" placeholder="Element adı veya sembolü ara..."><select id="filter"><option value="all">Tüm elementler</option><option value="metal">Metaller</option><option value="nonmetal">Ametaller</option><option value="metalloid">Yarı metaller</option><option value="noble">Soy gazlar</option></select></div></div>
+<div class="legend" id="legend"></div>
+<div class="table-wrap"><div class="ptable" id="ptable"></div></div>
+<div class="series"><h3>LANTANİTLER</h3><div class="series-grid" id="lanth"></div></div>
+<div class="series"><h3>AKTİNİTLER</h3><div class="series-grid" id="act"></div></div>
+<section class="section"><h2>Atomun içindeki düzen</h2><p>Elektronlar, atom çekirdeğinin çevresinde belirli enerji düzeyleri ve orbitallerde bulunur. Bir elementin elektron dizilimi, kimyasal davranışını anlamamıza yardımcı olur.</p><div class="feature-grid"><div class="feature"><b>s orbitali</b><div class="shape"><div class="sphere"></div></div><small>Küresel şekillidir. En fazla 2 elektron alır.</small></div><div class="feature"><b>p orbitalleri</b><div class="shape"><div class="lobe"></div><div class="lobe second"></div></div><small>İki loblu şekildedir. Üç p orbitali toplam 6 elektron alır.</small></div><div class="feature"><b>d orbitalleri</b><div class="shape"><div class="lobe"></div><div class="lobe second"></div><div class="lobe"></div></div><small>Beş orbitalden oluşur ve toplam 10 elektron alır.</small></div><div class="feature"><b>f orbitalleri</b><div class="shape"><span style="font-size:30px;color:#9d9cff">✺</span></div><small>Yedi orbitalden oluşur ve toplam 14 elektron alır.</small></div></div></section>
+<section class="section"><h2>Bilgini dene</h2><p>Kısa bir soruyla öğrendiklerini kontrol et.</p><div class="quiz-q" id="qtext">Atom numarası 8 olan element hangisidir?</div><div class="answers" id="answers"></div><div class="feedback" id="feedback" aria-live="polite"></div><button id="next" style="margin-top:12px;background:#64e1c1;color:#071321;border:0;border-radius:10px;padding:10px 15px;font-weight:700;cursor:pointer">Sonraki soru ↗</button></section>
+<div class="footer">ATOM ATLASI • Eğitim amaçlı hazırlanmıştır. Atom kütleleri yaklaşık değerlerdir; bazı elementlerin özellikleri tahminidir.</div>
+</main>
+<div class="modal-bg" id="modal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="dname"><button class="close" id="close">Kapat ✕</button><div id="detail"></div></div></div>
+<script>
+const raw = `H|Hidrojen|1|1.008
+He|Helyum|2|4.003
+Li|Lityum|3|6.94
+Be|Berilyum|4|9.012
+B|Bor|5|10.81
+C|Karbon|6|12.011
+N|Azot|7|14.007
+O|Oksijen|8|15.999
+F|Flor|9|18.998
+Ne|Neon|10|20.180
+Na|Sodyum|11|22.990
+Mg|Magnezyum|12|24.305
+Al|Alüminyum|13|26.982
+Si|Silisyum|14|28.085
+P|Fosfor|15|30.974
+S|Kükürt|16|32.06
+Cl|Klor|17|35.45
+Ar|Argon|18|39.948
+K|Potasyum|19|39.098
+Ca|Kalsiyum|20|40.078
+Sc|Skandiyum|21|44.956
+Ti|Titanyum|22|47.867
+V|Vanadyum|23|50.942
+Cr|Krom|24|51.996
+Mn|Manganez|25|54.938
+Fe|Demir|26|55.845
+Co|Kobalt|27|58.933
+Ni|Nikel|28|58.693
+Cu|Bakır|29|63.546
+Zn|Çinko|30|65.38
+Ga|Galyum|31|69.723
+Ge|Germanyum|32|72.630
+As|Arsenik|33|74.922
+Se|Selenyum|34|78.971
+Br|Brom|35|79.904
+Kr|Kripton|36|83.798
+Rb|Rubidyum|37|85.468
+Sr|Stronsiyum|38|87.62
+Y|İtriyum|39|88.906
+Zr|Zirkonyum|40|91.224
+Nb|Niyobyum|41|92.906
+Mo|Molibden|42|95.95
+Tc|Teknesyum|43|98
+Ru|Rutenyum|44|101.07
+Rh|Rodyum|45|102.906
+Pd|Paladyum|46|106.42
+Ag|Gümüş|47|107.868
+Cd|Kadmiyum|48|112.414
+In|İndiyum|49|114.818
+Sn|Kalay|50|118.710
+Sb|Antimon|51|121.760
+Te|Tellür|52|127.60
+I|İyot|53|126.904
+Xe|Ksenon|54|131.293
+Cs|Sezyum|55|132.905
+Ba|Baryum|56|137.327
+La|Lantan|57|138.905
+Ce|Seryum|58|140.116
+Pr|Praseodim|59|140.908
+Nd|Neodim|60|144.242
+Pm|Prometyum|61|145
+Sm|Samaryum|62|150.36
+Eu|Evropiyum|63|151.964
+Gd|Gadolinyum|64|157.25
+Tb|Terbiyum|65|158.925
+Dy|Disprozyum|66|162.500
+Ho|Holmiyum|67|164.930
+Er|Erbiyum|68|167.259
+Tm|Tulyum|69|168.934
+Yb|İterbiyum|70|173.045
+Lu|Lütesyum|71|174.967
+Hf|Hafniyum|72|178.49
+Ta|Tantal|73|180.948
+W|Tungsten|74|183.84
+Re|Ren­yum|75|186.207
+Os|Osmiyum|76|190.23
+Ir|İridyum|77|192.217
+Pt|Platin|78|195.084
+Au|Altın|79|196.967
+Hg|Cıva|80|200.592
+Tl|Talyum|81|204.38
+Pb|Kurşun|82|207.2
+Bi|Bizmut|83|208.980
+Po|Polonyum|84|209
+At|Astatin|85|210
+Rn|Radon|86|222
+Fr|Fransiyum|87|223
+Ra|Radyum|88|226
+Ac|Aktinyum|89|227
+Th|Toryum|90|232.038
+Pa|Protaktinyum|91|231.036
+U|Uranyum|92|238.029
+Np|Neptünyum|93|237
+Pu|Plütonyum|94|244
+Am|Amerikyum|95|243
+Cm|Küriyum|96|247
+Bk|Berkelyum|97|247
+Cf|Kaliforniyum|98|251
+Es|Aynştaynyum|99|252
+Fm|Fermiyum|100|257
+Md|Mendelevyum|101|258
+No|Nobelyum|102|259
+Lr|Lawrensiyum|103|266
+Rf|Rutherfordiyum|104|267
+Db|Dubniyum|105|268
+Sg|Seaborgiyum|106|269
+Bh|Bohriyum|107|270
+Hs|Hassiyum|108|277
+Mt|Meitneriyum|109|278
+Ds|Darmstadtiyum|110|281
+Rg|Röntgenyum|111|282
+Cn|Kopernikyum|112|285
+Nh|Nihonyum|113|286
+Fl|Flerovyum|114|289
+Mc|Moskovyum|115|290
+Lv|Livermoryum|116|293
+Ts|Tennessin|117|294
+Og|Oganesson|118|294`;
+const elements=raw.split('\n').map(x=>{let [symbol,name,z,mass]=x.split('|');return {symbol,name,z:+z,mass,cat:category(+z,symbol),pos:position(+z,symbol)}});
+function category(z,s){if([2,10,18,36,54,86,118].includes(z))return'noble';if([9,17,35,53,85,117].includes(z))return'halogen';if([3,11,19,37,55,87].includes(z))return'alkali';if([4,12,20,38,56,88].includes(z))return'alkaline';if(z>=57&&z<=71)return'lanth';if(z>=89&&z<=103)return'act';if([5,14,32,33,51,52,84].includes(z))return'metalloid';if([1,6,7,8,15,16,34].includes(z))return'nonmetal';if((z>=21&&z<=30)||(z>=39&&z<=48)||(z>=72&&z<=80))return'transition';if([13,31,49,50,81,82,83,113,114,115,116].includes(z))return'post';if(z>=104)return'transition';return'post'}
+function position(z,s){const map={1:[1,1],2:[1,18],3:[2,1],4:[2,2],5:[2,13],6:[2,14],7:[2,15],8:[2,16],9:[2,17],10:[2,18],11:[3,1],12:[3,2],13:[3,13],14:[3,14],15:[3,15],16:[3,16],17:[3,17],18:[3,18]};if(map[z])return map[z];if(z>=19&&z<=36)return[4,z-18];if(z>=37&&z<=54)return[5,z-36];if(z>=55&&z<=56)return[6,z-54];if(z>=57&&z<=71)return[8,z-56];if(z>=72&&z<=86)return[6,z-68];if(z>=87&&z<=88)return[7,z-86];if(z>=89&&z<=103)return[9,z-88];if(z>=104)return[7,z-100];return[1,1]}
+const names={alkali:'Alkali metaller',alkaline:'Toprak alkali metaller',transition:'Geçiş metalleri',post:'Diğer metaller',metalloid:'Yarı metaller',nonmetal:'Ametaller',halogen:'Halojenler',noble:'Soy gazlar',lanth:'Lantanitler',act:'Aktinitler'};
+const colors={alkali:'#a85c67',alkaline:'#b47a42',transition:'#397da2',post:'#607d96',metalloid:'#4d9b83',nonmetal:'#368c70',halogen:'#8774b9',noble:'#607cc0',lanth:'#9670a8',act:'#ad6680'};
+document.getElementById('legend').innerHTML=Object.entries(names).map(([k,v])=>`<span><i class="dot" style="background:${colors[k]}"></i>${v}</span>`).join('');
+const ptable=document.getElementById('ptable');
+function tile(e){return `<button class="el ${e.cat}" data-z="${e.z}" title="${e.name}"><span class="num">${e.z}</span><span class="sym">${e.symbol}</span><span class="nm">${e.name}</span><span class="mass">${e.mass}</span></button>`}
+function render(){ptable.innerHTML='';const filter=document.getElementById('filter').value,query=document.getElementById('search').value.toLocaleLowerCase('tr');const main=elements.filter(e=>e.z<57||e.z>71&&e.z<89||e.z>103);const cells=new Map();main.forEach(e=>{if(e.z===57||e.z===89)return;let [r,c]=e.pos;cells.set(r+'-'+c,e)});for(let r=1;r<=7;r++)for(let c=1;c<=18;c++){let e=cells.get(r+'-'+c);if(e){let ok=(filter==='all'||(filter==='metal'&&['alkali','alkaline','transition','post','lanth','act'].includes(e.cat))||(filter==='nonmetal'&&['nonmetal','halogen','noble'].includes(e.cat))||(filter==='metalloid'&&e.cat==='metalloid')||(filter==='noble'&&e.cat==='noble'))&&(!query||e.name.toLocaleLowerCase('tr').includes(query)||e.symbol.toLowerCase().includes(query));let d=document.createElement('div');d.innerHTML=tile(e);let b=d.firstElementChild;if(!ok){b.style.opacity='.12';b.disabled=true}else b.addEventListener('click',()=>show(e));ptable.appendChild(b)}else{let ph=document.createElement('div');ph.className='placeholder';if((r===6&&c===3)||(r===7&&c===3)){ph.textContent=r===6?'57–71':'89–103'}ptable.appendChild(ph)}}}
+function renderSeries(id,from,to){let root=document.getElementById(id);root.innerHTML='';elements.filter(e=>e.z>=from&&e.z<=to).forEach(e=>{let d=document.createElement('div');d.innerHTML=tile(e);let b=d.firstElementChild;b.addEventListener('click',()=>show(e));root.appendChild(b)})}
+document.getElementById('search').addEventListener('input',render);document.getElementById('filter').addEventListener('change',render);render();renderSeries('lanth',57,71);renderSeries('act',89,103);
+const order=[['1s',2],['2s',2],['2p',6],['3s',2],['3p',6],['4s',2],['3d',10],['4p',6],['5s',2],['4d',10],['5p',6],['6s',2],['4f',14],['5d',10],['6p',6],['7s',2],['5f',14],['6d',10],['7p',6]];
+const exceptions={24:'[Ar] 3d⁵ 4s¹',29:'[Ar] 3d¹⁰ 4s¹',41:'[Kr] 4d⁴ 5s¹',42:'[Kr] 4d⁵ 5s¹',44:'[Kr] 4d⁷ 5s¹',45:'[Kr] 4d⁸ 5s¹',46:'[Kr] 4d¹⁰',47:'[Kr] 4d¹⁰ 5s¹',78:'[Xe] 4f¹⁴ 5d⁹ 6s¹',79:'[Xe] 4f¹⁴ 5d¹⁰ 6s¹'};
+function config(z){let left=z,parts=[];for(const [orb,cap] of order){if(left<=0)break;let n=Math.min(cap,left);parts.push(orb+'<sup>'+n+'</sup>');left-=n}return parts.join(' ')}
+function shell(z){let a=[2,8,18,32,32,18,8],out=[];for(let cap of a){if(z<=0)break;let n=Math.min(z,cap);out.push(n);z-=n}return out.join(' • ')}
+function show(e){let modal=document.getElementById('modal');modal.classList.add('open');let cfg=exceptions[e.z]||config(e.z);let cat=names[e.cat];let valence=(e.z<=2?e.z:(e.z<=10?e.z-2:e.z<=18?e.z-10:e.z<=20?e.z-18:e.z%8||8));let orbital=order.map(([o,cap])=>{let before=order.slice(0,order.indexOf(order.find(x=>x[0]===o))).reduce((s,x)=>s+x[1],0);let count=Math.max(0,Math.min(cap,e.z-before));if(!count)return'';let boxes=Array.from({length:cap/(o.endsWith('s')?2:o.endsWith('p')?2:o.endsWith('d')?2:2)},(_,i)=>{let n=Math.max(0,Math.min(2,count-i*2));return `<span class="obox">${n===2?'↑↓':n===1?'↑':''}</span>`}).join('');return `<div class="orb"><strong>${o}</strong><div class="boxes">${boxes}</div><div class="note">${count}/${cap} e⁻</div></div>`}).filter(Boolean).join('');
+document.getElementById('detail').innerHTML=`<div class="detail-head"><div class="big-symbol ${e.cat}" style="background:${colors[e.cat]}">${e.symbol}</div><div><h2 id="dname">${e.name}</h2><p>${cat} • Atom numarası ${e.z}</p></div></div><div class="stats"><div class="stat"><small>Atom numarası</small><b>${e.z}</b></div><div class="stat"><small>Yaklaşık atom kütlesi</small><b>${e.mass} u</b></div><div class="stat"><small>Proton sayısı</small><b>${e.z}</b></div><div class="stat"><small>Elektron sayısı*</small><b>${e.z}</b></div><div class="stat"><small>Periyot</small><b>${e.pos[0]>7?(e.z<=71?6:7):e.pos[0]}</b></div><div class="stat"><small>Grup</small><b>${group(e)}</b></div><div class="stat"><small>Elektron katmanları*</small><b>${shell(e.z)}</b></div><div class="stat"><small>Sınıfı</small><b>${cat}</b></div></div><h3>Elektron dizilimi</h3><div class="config">${cfg}</div><p class="note">* Nötr atom kabul edilmiştir. Nötron sayısı izotopa göre değişir; tek bir element için sabit değildir. Köşeli parantezli gösterim soy gaz kısaltmasıdır.</p><h3>Orbital kutucukları (şematik gösterim)</h3><div class="orbitals">${orbital}</div><h3>Orbital türleri</h3><div class="feature-grid"><div class="feature"><b>s orbitali</b><div class="shape"><div class="sphere"></div></div><small>1 orbital, en fazla 2 elektron.</small></div><div class="feature"><b>p orbitalleri</b><div class="shape"><div class="lobe"></div><div class="lobe second"></div></div><small>3 orbital, en fazla 6 elektron.</small></div><div class="feature"><b>d orbitalleri</b><div class="shape"><div class="lobe"></div><div class="lobe second"></div><div class="lobe"></div></div><small>5 orbital, en fazla 10 elektron.</small></div></div><h3>Günlük yaşam bağlantısı</h3><p class="note">${usage(e)}</p>`;
+}
+function group(e){let z=e.z;if(z===1)return'1';if(z===2)return'18';if(z>=3&&z<=4)return String(z-2);if(z>=5&&z<=10)return String(z+8);if(z>=11&&z<=12)return String(z-10);if(z>=13&&z<=18)return String(z);if(z>=19&&z<=36)return String(z<=30?z-18:z-18);if(z>=37&&z<=54)return String(z-36);if(z>=55&&z<=56)return String(z-54);if(z>=72&&z<=86)return String(z-68);if(z>=87&&z<=88)return String(z-86);return'3–12 / iç geçiş elementi'}
+function usage(e){let u={H:'Yakıt hücrelerinde ve suyun yapısında bulunur.',He:'Balonlarda ve bazı soğutma uygulamalarında kullanılır.',C:'Canlıların temel yapı taşlarındandır; kalem ucundaki grafit karbon içerir.',N:'Atmosferin büyük bölümünü oluşturur; gübre üretiminde kullanılır.',O:'Solunum için gereklidir ve tıpta oksijen desteğinde kullanılır.',Na:'Sodyum bileşikleri sofra tuzunda bulunur.',Cl:'İçme ve havuz sularının dezenfeksiyonunda bileşikleri kullanılır.',Fe:'Çelik üretiminde ve hemoglobinin yapısında önemlidir.',Cu:'Elektrik kablolarında yaygın olarak kullanılır.',Al:'Hafif olduğu için ulaşım ve ambalaj sektörlerinde kullanılır.',Si:'Bilgisayar çipleri ve güneş panellerinde kullanılır.',Au:'Takı ve elektronik bağlantılarda kullanılır.',Ag:'Takı, elektronik ve bazı tıbbi uygulamalarda kullanılır.',Ca:'Kemik ve dişlerin yapısında bulunur.',U:'Nükleer enerji teknolojilerinde kullanılır.'};return u[e.symbol]||`${e.name}, bilimsel araştırmalarda ve çeşitli endüstriyel uygulamalarda kullanılan bir elementtir. Kullanım alanı elementin kimyasal ve fiziksel özelliklerine bağlıdır.`}
+document.getElementById('close').onclick=()=>document.getElementById('modal').classList.remove('open');document.getElementById('modal').addEventListener('click',e=>{if(e.target.id==='modal')e.currentTarget.classList.remove('open')});document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('modal').classList.remove('open')});
+const questions=[{q:'Atom numarası 8 olan element hangisidir?',a:['Azot','Oksijen','Karbon','Flor'],c:1},{q:'s orbitali en fazla kaç elektron alır?',a:['2','6','10','14'],c:0},{q:'Soy gazlar periyodik tablonun hangi grubundadır?',a:['1','2','17','18'],c:3},{q:'Proton sayısı 11 olan element hangisidir?',a:['Magnezyum','Neon','Sodyum','Alüminyum'],c:2},{q:'p alt kabuğunda kaç orbital bulunur?',a:['1','3','5','7'],c:1}];let qi=0;function quiz(){let q=questions[qi];document.getElementById('qtext').textContent=q.q;document.getElementById('feedback').textContent='';document.getElementById('answers').innerHTML=q.a.map((a,i)=>`<button data-i="${i}">${String.fromCharCode(65+i)}. ${a}</button>`).join('');document.querySelectorAll('#answers button').forEach(b=>b.onclick=()=>{let right=+b.dataset.i===q.c;document.getElementById('feedback').textContent=right?'✓ Doğru cevap! Harika.':'✗ Tekrar dene. Doğru cevap: '+q.a[q.c];document.querySelectorAll('#answers button').forEach(x=>x.disabled=true)})}quiz();document.getElementById('next').onclick=()=>{qi=(qi+1)%questions.length;quiz()};
+</script>
+</body></html>
